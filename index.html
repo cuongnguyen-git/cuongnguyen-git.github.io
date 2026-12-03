@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="CN Security Consulting is an independent offensive security consultancy in Melbourne. Penetration testing, red team assessments and custom tooling for Australian organisations.">
-<meta name="theme-color" content="#d7d7d1">
+<meta name="description" content="CN Security Consulting is an independent offensive security consultancy in Melbourne, working with organisations worldwide. Penetration testing, red team assessments and custom tooling.">
+<meta name="theme-color" content="#101214">
 <meta property="og:title" content="CN Security Consulting · Offensive security, Melbourne">
-<meta property="og:description" content="Penetration testing, red team work and custom tooling for Australian organisations.">
+<meta property="og:description" content="Penetration testing, red team work and custom tooling for organisations worldwide.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cnsecurity.com.au/">
 <meta property="og:image" content="https://cnsecurity.com.au/assets/og.png">
@@ -21,9 +21,8 @@
 {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "CN Security Consulting Pty Ltd",
+    "name": "CN Security Consulting",
     "url": "https://cnsecurity.com.au/",
-    "email": "cnsecconsultingptyltd@gmail.com",
     "telephone": "+61 422 662 044",
     "address": {
         "@type": "PostalAddress",
@@ -31,7 +30,7 @@
         "addressRegion": "VIC",
         "addressCountry": "AU"
     },
-    "areaServed": "Australia"
+    "areaServed": "Worldwide"
 }
 </script>
 </head>
@@ -39,170 +38,173 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="site-frame">
+<header class="site-header">
+    <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="CN Security Consulting, home">
+            <span class="brand-mark" aria-hidden="true">CN</span>
+            <span class="brand-name">CN Security Consulting</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="/" aria-current="page">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/writeups.html">Disclosures</a>
+            <a href="/certifications.html">Certifications</a>
+            <a href="/services.html">Services</a>
+            <a class="nav-contact" href="/#contact">Contact</a>
+        </nav>
+    </div>
+</header>
 
-    <header class="site-header">
-        <div class="wrap">
-            <a class="brand" href="/" aria-label="CN Security Consulting Pty Ltd, home">
-                <span class="brand-name">CN Security Consulting PTY LTD<small>Melbourne, Australia</small></span>
-            </a>
-            <nav class="site-nav" aria-label="Main navigation">
-                <a href="#info">Info</a>
-                <a href="#disclosures">Public disclosures</a>
-                <a href="#services">Services</a>
-                <a href="/testimonials/">Testimonials</a>
-                <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
-            </nav>
+<main id="main">
+
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <div class="hero-copy">
+                <p class="status"><span class="dot" aria-hidden="true"></span> Melbourne, Australia</p>
+                <h1>Offensive security for organisations worldwide<span class="accent">.</span></h1>
+                <p class="hero-lede">CN Security Consulting is an independent offensive security consultancy based in Melbourne, working with organisations worldwide. Red teaming, penetration testing, custom tooling and AI security — delivered by one consultant from the first call to the final report.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#contact">Start a conversation</a>
+                    <a class="btn btn-secondary" href="/services.html">View services</a>
+                </div>
+            </div>
+
+            <aside class="glance" aria-label="At a glance">
+                <div class="glance-head">
+                    <span>At a glance</span>
+                    <a href="/certifications.html">Credentials ↗</a>
+                </div>
+                <dl>
+                    <div><dt>Certifications</dt><dd>OSCP · OSEP · OSWE · OSWA · OSWP</dd></div>
+                    <div><dt>Based in</dt><dd>Melbourne, Australia</dd></div>
+                    <div><dt>Working with</dt><dd>Worldwide</dd></div>
+                    <div><dt>Public disclosures</dt><dd><a href="/writeups.html">3 disclosures ↗</a></dd></div>
+                </dl>
+            </aside>
         </div>
-    </header>
+    </section>
 
-    <main id="main">
 
-        <section class="info" id="info">
-            <div class="wrap">
-                <div class="section-top">
-                    <span>01 / Info</span>
-                    <span>Melbourne, Australia</span>
-                    <span>2026</span>
+    <section class="section">
+        <div class="wrap">
+            <div class="section-row">
+                <div class="section-head">
+                    <h2>Disclosures</h2>
+                    <p class="section-sub">A few findings from my research, written up after remediation.</p>
                 </div>
+                <a class="link-arrow" href="/writeups.html">All disclosures <span aria-hidden="true">→</span></a>
+            </div>
 
-                <div class="info-grid">
-                    <div class="info-main">
-                        <h1 class="info-hello">Hello, I’m Cuong.</h1>
-                        <p class="info-lede">I run CN Security, an Australian-based cyber security consulting company specialising in offensive security, with an emphasis on red teaming engagements that simulate real-world attack scenarios. I offer tailored assessments, custom malware development, and network and web application penetration testing.</p>
-                        <p class="info-note">You deal with me from the first call to the final report. No hand-offs.</p>
-                    </div>
+            <div class="writeups-grid">
+                <a class="writeup-card" href="/work/esim-idor.html">
+                    <span class="writeup-meta"><span class="d-tag">IDOR · Telecom</span><span class="d-year">2026</span></span>
+                    <h3>A stranger’s eSIM</h3>
+                    <p>An unauthenticated IDOR in a mobile provisioning API.</p>
+                    <span class="card-link">Read disclosure <span aria-hidden="true">↗</span></span>
+                </a>
+                <a class="writeup-card" href="/work/advertiser-directory.html">
+                    <span class="writeup-meta"><span class="d-tag">Access control · Advertising</span><span class="d-year">2026</span></span>
+                    <h3>Every advertiser’s address</h3>
+                    <p>A missing role check on a self-serve advertising platform.</p>
+                    <span class="card-link">Read disclosure <span aria-hidden="true">↗</span></span>
+                </a>
+                <a class="writeup-card" href="/work/upload-to-root.html">
+                    <span class="writeup-meta"><span class="d-tag">Path traversal · Education</span><span class="d-year">2026</span></span>
+                    <h3>Twelve minutes to root</h3>
+                    <p>A multipart filename, a path traversal and a root shell.</p>
+                    <span class="card-link">Read disclosure <span aria-hidden="true">↗</span></span>
+                </a>
+            </div>
+        </div>
+    </section>
 
-                    <dl class="info-meta">
-                        <div><dt>Based</dt><dd>Melbourne, VIC</dd></div>
-                        <div><dt>Certifications</dt><dd><a href="https://credentials.offsec.com/d91d8049-2448-4f06-b823-3987b9490cb7#acc.5aXAtg9k" target="_blank" rel="noopener" aria-label="Verify OSCP credential">OSCP</a> · <a href="https://credentials.offsec.com/d65e8b5c-3eb9-4206-a2e8-a702c5bc5be9#acc.49hPKkQp" target="_blank" rel="noopener" aria-label="Verify OSEP credential">OSEP</a> · <a href="https://credentials.offsec.com/7c8677db-23d3-444a-8829-06f7a71062ce#acc.AUEvVuqy" target="_blank" rel="noopener" aria-label="Verify OSWE credential">OSWE</a> · <a href="https://credentials.offsec.com/e7f61262-44de-414f-82a3-10577051b467#acc.BdiqQejG" target="_blank" rel="noopener" aria-label="Verify OSWA credential">OSWA</a> · <a href="https://credentials.offsec.com/283e731d-4840-414c-83b6-99fbbb121ae5#acc.gJO6fFIy" target="_blank" rel="noopener" aria-label="Verify OSWP credential">OSWP</a> · <a href="https://www.credential.net/290ce4a4-62dc-4f6c-877a-f619fb4feec3#acc.VHUwfxhI" target="_blank" rel="noopener" aria-label="Verify CRTP credential">CRTP</a></dd></div>
-                    </dl>
+    <section class="section section-alt">
+        <div class="wrap">
+            <div class="section-row">
+                <div class="section-head">
+                    <h2>Services</h2>
+                    <p class="section-sub">From a single application to a full red team engagement.</p>
                 </div>
+                <a class="link-arrow" href="/services.html">All services <span aria-hidden="true">→</span></a>
+            </div>
 
-                <blockquote class="quote">
-                    <span class="quote-label">Client note / 01</span>
+            <div class="services-grid services-grid-3">
+                <article class="card service-card">
+                    <h3>Web Application</h3>
+                    <p>Identify and fix security weaknesses in web applications before they become business risks.</p>
+                </article>
+                <article class="card service-card">
+                    <h3>Red Team Emulation</h3>
+                    <p>Simulate real-world attacks to test your organisation’s defences and response capabilities.</p>
+                </article>
+                <article class="card service-card">
+                    <h3>AI Pentesting</h3>
+                    <p>Evaluate AI systems and LLM applications for security risks, misuse, and data exposure.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="wrap">
+            <div class="section-head">
+                <h2>How I work</h2>
+                <p class="section-sub">Three steps, one point of contact, no surprises.</p>
+            </div>
+            <ol class="steps">
+                <li>
+                    <span class="step-num">1</span>
                     <div>
-                        <p>“Abound Communities was delighted to have Cuong from CN Security Consulting review our information security requirements. His professionalism and attention to detail was exceptional. We would gladly recommend CN Security Consulting for your technology security needs.”</p>
-                        <footer>Kathryn Lewis, Executive Assistant to CEO, Abound Communities</footer>
+                        <h3>Scope &amp; quote</h3>
+                        <p>We agree on targets, rules of engagement and a fixed price before anything is tested.</p>
                     </div>
-                </blockquote>
-            </div>
-        </section>
-
-        <section class="section" id="disclosures">
-            <div class="wrap">
-                <div class="section-head">
-                    <h2><span class="section-num">02</span> Public disclosures</h2>
-                    <span class="section-aside">Three disclosures / 2026</span>
-                </div>
-
-                <ol class="work-list">
-                    <li>
-                        <a class="work-row" href="/work/esim-idor.html">
-                            <span class="work-no">01</span>
-                            <span class="work-main">
-                                <span class="work-title">A stranger’s eSIM</span>
-                                <span class="work-desc">An unauthenticated IDOR in a mobile provisioning API.</span>
-                            </span>
-                            <span class="work-tag">IDOR / Telecom</span>
-                            <span class="work-year">2026</span>
-                            <span class="work-arrow" aria-hidden="true">↗</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="work-row" href="/work/advertiser-directory.html">
-                            <span class="work-no">02</span>
-                            <span class="work-main">
-                                <span class="work-title">Every advertiser’s address</span>
-                                <span class="work-desc">A missing role check on a self-serve advertising platform.</span>
-                            </span>
-                            <span class="work-tag">Access control / Advertising</span>
-                            <span class="work-year">2026</span>
-                            <span class="work-arrow" aria-hidden="true">↗</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="work-row" href="/work/upload-to-root.html">
-                            <span class="work-no">03</span>
-                            <span class="work-main">
-                                <span class="work-title">Twelve minutes to root</span>
-                                <span class="work-desc">A multipart filename, a path traversal and a root shell.</span>
-                            </span>
-                            <span class="work-tag">Path traversal / Education</span>
-                            <span class="work-year">2026</span>
-                            <span class="work-arrow" aria-hidden="true">↗</span>
-                        </a>
-                    </li>
-                </ol>
-            </div>
-        </section>
-
-        <section class="section" id="services">
-            <div class="wrap">
-                <div class="section-head">
-                    <h2><span class="section-num">03</span> Services</h2>
-                </div>
-
-                <ul class="service-list">
-                    <li class="service-row">
-                        <span class="service-num">01</span>
-                        <h3>Web Application</h3>
-                        <p>Identify and fix security weaknesses in web applications before they become business risks.</p>
-                    </li>
-                    <li class="service-row">
-                        <span class="service-num">02</span>
-                        <h3>Network Pentesting</h3>
-                        <p>Assess internal and external networks to uncover vulnerabilities and improve security.</p>
-                    </li>
-                    <li class="service-row">
-                        <span class="service-num">03</span>
-                        <h3>Red Team Emulation</h3>
-                        <p>Simulate real-world attacks to test your organization’s defenses and response capabilities.</p>
-                    </li>
-                    <li class="service-row">
-                        <span class="service-num">04</span>
-                        <h3>Custom Tooling</h3>
-                        <p>Build tailored security tools and automation designed for your unique environment.</p>
-                    </li>
-                    <li class="service-row">
-                        <span class="service-num">05</span>
-                        <h3>AI Pentesting</h3>
-                        <p>Evaluate AI systems and LLM applications for security risks, misuse, and data exposure.</p>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <section class="contact" id="contact">
-            <div class="wrap">
-                <div class="section-top">
-                    <span>04 / Contact</span>
-                </div>
-
-                <h2>Let’s talk<span class="period">.</span></h2>
-
-                <div class="contact-grid">
-                    <p>Whether you’re looking to validate your security posture, test your defenses, or secure modern applications, let’s talk about how I can help.</p>
-                    <div class="contact-details">
-                        <a class="contact-email" href="mailto:cnsecconsultingptyltd@gmail.com">cnsecconsultingptyltd@gmail.com <span aria-hidden="true">↗</span></a>
-                        <p><a href="tel:+61422662044">0422 662 044</a><br>
-                        Mon–Fri 17:00–22:00 AEST<br>
-                        Sat–Sun 08:00–12:00 AEST</p>
+                </li>
+                <li>
+                    <span class="step-num">2</span>
+                    <div>
+                        <h3>Testing</h3>
+                        <p>Manual assessment rather than a scanner run. Findings are validated, and their impact is demonstrated.</p>
                     </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="site-footer">
-        <div class="wrap">
-            <span>CN Security Consulting Pty Ltd · ABN 90 706 059 463</span>
-            <a href="#info">Back to top ↑</a>
+                </li>
+                <li>
+                    <span class="step-num">3</span>
+                    <div>
+                        <h3>Reporting</h3>
+                        <p>A written report with reproduction steps, risk and remediation guidance, followed by a walkthrough with your team.</p>
+                    </div>
+                </li>
+            </ol>
         </div>
-    </footer>
+    </section>
 
-</div>
+    <section class="quote-band" aria-label="Client testimonial">
+        <div class="wrap">
+            <blockquote class="quote-inner">
+                <p class="quote-text">“Abound Communities was delighted to have Cuong from CN Security Consulting review our information security requirements. His professionalism and attention to detail was exceptional. We would gladly recommend CN Security Consulting for your technology security needs.”</p>
+                <footer class="quote-footer">Kathryn Lewis · Executive Assistant to CEO, Abound Communities · <a class="inline-link" href="/testimonials/">Full note</a></footer>
+            </blockquote>
+        </div>
+    </section>
+
+    <section class="cta" id="contact">
+        <div class="wrap">
+            <h2>Let’s talk<span class="accent-light">.</span></h2>
+            <p>Whether you’re looking to validate your security posture, test your defences, or secure a modern application — tell me what you need tested.</p>
+            <a class="btn btn-light" href="mailto:cnsecconsultingptyltd@gmail.com?subject=Security%20enquiry">Email Cuong <span aria-hidden="true">↗</span></a>
+            <p class="cta-meta"><a href="tel:+61413785616">0413 785 616</a><span class="cta-hours">Mon–Fri 17:00–22:00 · Sat–Sun 08:00–12:00 AEST</span></p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <div class="footer-bottom footer-bottom-solo">
+            <span>ABN 90 706 059 463</span>
+            <span>© 2026 CN Security Consulting</span>
+        </div>
+    </div>
+</footer>
 
 </body>
 </html>

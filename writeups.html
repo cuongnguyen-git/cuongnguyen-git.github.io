@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Public security disclosures by CN Security Consulting — IDOR, broken access control and path traversal findings.">
+<meta name="theme-color" content="#101214">
+<meta property="og:title" content="Disclosures · CN Security Consulting">
+<meta property="og:description" content="Public security disclosures by CN Security Consulting.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cnsecurity.com.au/writeups.html">
+<meta property="og:image" content="https://cnsecurity.com.au/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Disclosures · CN Security Consulting</title>
+<link rel="canonical" href="https://cnsecurity.com.au/writeups.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="CN Security Consulting, home">
+            <span class="brand-mark" aria-hidden="true">CN</span>
+            <span class="brand-name">CN Security Consulting</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/writeups.html" aria-current="page">Disclosures</a>
+            <a href="/certifications.html">Certifications</a>
+            <a href="/services.html">Services</a>
+            <a class="nav-contact" href="/#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+
+    <section class="page-hero">
+        <div class="wrap">
+            <p class="eyebrow">Disclosures</p>
+            <h1>Public disclosures<span class="accent">.</span></h1>
+            <p class="page-lede">Selected findings from my research, written up after remediation. Client names and technical details are redacted where necessary.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="wrap">
+            <div class="writeups-grid">
+                <a class="writeup-card" href="/work/esim-idor.html">
+                    <span class="writeup-meta"><span class="d-tag">IDOR · Telecom</span><span class="d-year">2026</span></span>
+                    <h2>A stranger’s eSIM</h2>
+                    <p>An unauthenticated IDOR in a mobile provisioning inventory API exposed SIM records and eSIM activation QR codes.</p>
+                    <span class="card-link">Read disclosure <span aria-hidden="true">↗</span></span>
+                </a>
+                <a class="writeup-card" href="/work/advertiser-directory.html">
+                    <span class="writeup-meta"><span class="d-tag">Access control · Advertising</span><span class="d-year">2026</span></span>
+                    <h2>Every advertiser’s address</h2>
+                    <p>A broken access control flaw let any authenticated user read the platform-wide advertiser directory.</p>
+                    <span class="card-link">Read disclosure <span aria-hidden="true">↗</span></span>
+                </a>
+                <a class="writeup-card" href="/work/upload-to-root.html">
+                    <span class="writeup-meta"><span class="d-tag">Path traversal · Education</span><span class="d-year">2026</span></span>
+                    <h2>Twelve minutes to root</h2>
+                    <p>A multipart filename, a path traversal and a root shell on an education platform’s upload service.</p>
+                    <span class="card-link">Read disclosure <span aria-hidden="true">↗</span></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta" id="contact">
+        <div class="wrap">
+            <h2>Found something similar<span class="accent-light">?</span></h2>
+            <p>If you’re dealing with a security issue and need a second pair of eyes, get in touch.</p>
+            <a class="btn btn-light" href="mailto:cnsecconsultingptyltd@gmail.com?subject=Security%20enquiry">Email Cuong <span aria-hidden="true">↗</span></a>
+            <p class="cta-meta"><a href="tel:+61413785616">0413 785 616</a><span class="cta-hours">Mon–Fri 17:00–22:00 · Sat–Sun 08:00–12:00 AEST</span></p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <div class="footer-bottom footer-bottom-solo">
+            <span>ABN 90 706 059 463</span>
+            <span>© 2026 CN Security Consulting</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
