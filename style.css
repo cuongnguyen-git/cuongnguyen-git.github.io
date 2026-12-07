@@ -812,6 +812,7 @@ button:focus-visible {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
     gap: 56px;
     align-items: start;
+    padding-bottom: 24px;
 }
 
 .prose p {
@@ -998,9 +999,14 @@ button:focus-visible {
 }
 
 .beyond-copy {
+    margin: 0 0 1em;
     color: var(--ink-2);
     font-size: 16px;
     line-height: 1.7;
+}
+
+.beyond-copy:last-of-type {
+    margin-bottom: 0;
 }
 
 .beyond-link {
