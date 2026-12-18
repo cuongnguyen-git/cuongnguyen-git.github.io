@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A local-withdrawal beneficiary resolver exposed third-party tax identifiers, full legal names and bank account details to any registered account.">
+<meta name="theme-color" content="#101214">
+<meta property="og:title" content="Authenticated Disclosure of Third-Party Tax Identifiers via Beneficiary Resolver · CN Security Consulting">
+<meta property="og:description" content="A local-withdrawal beneficiary resolver exposed third-party tax identifiers, full legal names and bank account details to any registered account.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cnsecurity.com.au/work/beneficiary-resolver.html">
+<meta property="og:image" content="https://cnsecurity.com.au/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Authenticated Disclosure of Third-Party Tax Identifiers via Beneficiary Resolver · CN Security Consulting</title>
+<link rel="canonical" href="https://cnsecurity.com.au/work/beneficiary-resolver.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="site-frame">
+
+<header class="site-header">
+    <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="CN Security Consulting, home">
+            <span class="brand-mark" aria-hidden="true">CN</span>
+            <span class="brand-name">CN Security Consulting</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/writeups.html">Disclosures</a>
+            <a href="/certifications.html">Certifications</a>
+            <a href="/services.html">Services</a>
+            <a class="nav-contact" href="/#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main" class="article-page">
+    <div class="wrap">
+        <header class="article-header">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Home</a><span class="sep">/</span><a href="/writeups.html">disclosures</a><span class="sep">/</span><span>04</span>
+            </nav>
+            <p class="article-kicker">Case study 04 / 2026</p>
+            <h1>Authenticated Disclosure of Third-Party Tax Identifiers via Beneficiary Resolver</h1>
+            <p class="article-lede">A local-withdrawal beneficiary resolver exposed third-party tax identifiers, full legal names and bank account details to any registered account.</p>
+            <dl class="article-meta">
+                <div><dt>Type</dt><dd>Sensitive data exposure</dd></div>
+                <div><dt>Sector</dt><dd>Fintech</dd></div>
+                <div><dt>Reported</dt><dd>High</dd></div>
+                <div><dt>Year</dt><dd>2026</dd></div>
+            </dl>
+        </header>
+
+        <div class="article-layout">
+            <aside class="article-side">
+                <p class="side-label">On this page</p>
+                <nav class="toc" aria-label="On this page">
+                    <ul>
+                    <li><a href="#s1">Summary</a></li>
+                    <li><a href="#s2">Discovery</a></li>
+                    <li><a href="#s3">Confirming the Exposure</a></li>
+                    <li><a href="#s4">Impact</a></li>
+                    <li><a href="#s5">Root Cause</a></li>
+                    <li><a href="#s6">Remediation</a></li>
+                    <li><a href="#s7">Conclusion</a></li>
+                    </ul>
+                </nav>
+                <a class="side-back" href="/writeups.html">← All disclosures</a>
+            </aside>
+
+            <article class="article-body">
+<section>
+<h2 id="s1">Summary</h2>
+<p>A sensitive data exposure vulnerability in a financial platform’s local fiat withdrawal feature allowed any newly registered account to resolve third-party bank details. The beneficiary resolver accepted an Argentine bank alias or raw CVU and returned the account holder’s full legal name, tax identifier (CUIT), bank account number, bank name and currency.</p>
+
+<p>The endpoint was reachable with a standard authenticated session and required no identity verification, no local-ramp relationship and no multi-factor authentication. It also had no effective rate limiting, allowing the alias and numeric account spaces to be enumerated at scale and linked into a dataset of legal names, tax identifiers and bank accounts belonging to people who had never used the platform.</p>
+
+<p>The response included a <code>tin</code> field containing the account holder’s tax identifier. Inspection of the production client confirmed that this field was neither displayed by the web interface nor submitted in withdrawal requests, indicating that the tax identifier was not required by the feature and represented an accidental over-exposure.</p>
+
+<p>The platform, hostnames, endpoint paths, identifiers and response data have been redacted. Technical details have been adjusted where necessary to prevent reproduction against the remediated service.</p>
+</section>
+
+<section>
+<h2 id="s2">Discovery</h2>
+<p>The target was a financial platform offering local fiat withdrawals through beneficiary bank accounts. Testing focused on the beneficiary lookup flow used to confirm account details before adding a withdrawal destination.</p>
+
+<p>Registration was open and required only an email one-time code. After creating an account, the session held no completed identity verification, no local-ramp relationship and only email-based multi-factor authentication.</p>
+
+<p>During authenticated testing, a beneficiary resolution endpoint was identified:</p>
+
+<p class="code-label">Plain Text</p>
+<pre><code>GET /api/&lt;redacted&gt;/withdrawal-fiat/v1/beneficiaries/resolve/&lt;alias-or-cvu&gt;</code></pre>
+
+<p>The endpoint accepted either a bank alias or a raw CVU and returned structured beneficiary details for the supplied identifier.</p>
+</section>
+
+<section>
+<h2 id="s3">Confirming the Exposure</h2>
+<p>Supplying a valid bank alias with an authenticated session returned HTTP 200 and a JSON object containing the matched beneficiary record.</p>
+
+<p class="code-label">Plain Text</p>
+<pre><code>GET /api/&lt;redacted&gt;/withdrawal-fiat/v1/beneficiaries/resolve/&lt;alias&gt;</code></pre>
+
+<p class="code-label">Plain Text</p>
+<pre><code>HTTP/2 200
+{
+  "cvu": "&lt;redacted&gt;",
+  "cbu": null,
+  "alias": "&lt;redacted&gt;",
+  "tin": "&lt;redacted&gt;",
+  "account_holder_name": "&lt;redacted&gt;",
+  "bank_name": "&lt;redacted&gt;",
+  "currency_code": "&lt;redacted&gt;"
+}</code></pre>
+
+<p>The same record was returned when the raw CVU was supplied instead of the alias. Requests without a valid session returned HTTP 401 with a generic error response, confirming that the endpoint was intended to require authentication but did not enforce any meaningful authorization or eligibility checks beyond a logged-in account.</p>
+
+<p>Aliases are human-readable strings and CVUs are 22-digit numbers with a server-side check digit. Thirty consecutive lookups were processed without any HTTP 429 responses or throttling. Valid-format values that did not exist returned a not-found response, while malformed values returned an invalid-input error, making the lookup oracle practical to walk at scale.</p>
+
+<p>To confirm that the returned tax identifier was unnecessary, the production client bundle and withdrawal request flow were reviewed. The client displayed the bank name, account number, alias, account holder name and currency, but never rendered <code>tin</code>. The withdrawal request body likewise included the recipient details, account holder name, bank name, account number, alias and currency code, but never submitted <code>tin</code>. The field was only present in the server response, demonstrating that it was excessive data returned without a functional requirement.</p>
+</section>
+
+<section>
+<h2 id="s4">Impact</h2>
+<p>The exposed data combined three highly sensitive elements: a government-issued tax identifier, a full legal name and a bank account number. Because the lookup was not scoped to a user’s own beneficiaries, any registered account could resolve identifiers belonging to unrelated third parties, including people who had never used the platform.</p>
+
+<p>The absence of throttling and the predictable structure of aliases and CVUs supported bulk enumeration. An attacker could resolve aliases or walk the numeric account space and assemble a linked dataset of names, tax identifiers and bank accounts without triggering rate-limit controls.</p>
+
+<p>The confidentiality impact was systemic rather than limited to a single individual. Government-issued tax identifiers linked to full legal names and bank account numbers are valuable for financial fraud and identity-related attacks, and their exposure at scale creates risk for a population that never transacted with the platform.</p>
+
+<p>Testing was limited to confirming the response contents, field usage and rate-limiting behaviour. No bulk dataset was harvested or retained.</p>
+</section>
+
+<section>
+<h2 id="s5">Root Cause</h2>
+<p>The vulnerability had three contributing causes.</p>
+
+<p>First, the resolver returned the complete backend beneficiary record rather than a minimal confirmation response. The <code>tin</code> field was serialised by the API even though the client never consumed or submitted it.</p>
+
+<p>Second, the resolver performed lookups by arbitrary alias or CVU without tying the request to beneficiaries owned by the authenticated account, and without requiring completed verification or an established local-ramp relationship.</p>
+
+<p>Third, the endpoint had no effective rate limiting or abuse detection, turning a single-record lookup into an enumerable oracle over both aliases and account numbers. Conceptually, the logic resembled:</p>
+
+<p class="code-label">Pseudo-code</p>
+<pre><code>beneficiary = beneficiaries.resolve(alias_or_cvu)
+return serialize(beneficiary)</code></pre>
+
+<p>Each issue would have increased risk on its own. Combined, they allowed an unverified account to retrieve sensitive third-party financial identity data in bulk.</p>
+</section>
+
+<section>
+<h2 id="s6">Remediation</h2>
+<p>The following remediations were recommended:</p>
+
+<ul>
+<li>Remove <code>tin</code> — and ideally <code>account_holder_name</code> — from the resolver response, returning only non-sensitive confirmation data or moving recipient details server-side into the withdrawal flow.</li>
+<li>Require completed identity verification and/or an established local-ramp relationship before resolving beneficiary details.</li>
+<li>Scope beneficiary resolution to records owned by the authenticated account.</li>
+<li>Add per-user and per-IP rate limits together with CAPTCHA and velocity checks.</li>
+<li>Log and alert on bulk or high-velocity lookup attempts.</li>
+<li>Review other response models for fields exposed by the API but never used by the client.</li>
+</ul>
+</section>
+
+<section>
+<h2 id="s7">Conclusion</h2>
+<p>This finding was an excessive data exposure amplified by missing authorization and rate-limiting controls. Any freshly registered, unverified account could resolve an Argentine bank alias or CVU to a legal name, tax identifier, bank account number and bank name.</p>
+
+<p>The tax identifier was never displayed in the interface or required by the withdrawal flow, confirming that its inclusion in the response was accidental. With no throttling and distinguishable responses for valid, missing and malformed identifiers, the endpoint supported large-scale enumeration rather than limited single-record lookups.</p>
+
+<p>The combination of government-issued identity data, third-party impact and unrestricted enumeration made this a High severity confidentiality issue requiring prompt remediation.</p>
+</section>
+            </article>
+        </div>
+
+        <nav class="article-nav" aria-label="Article navigation">
+            <a href="/writeups.html">← All disclosures</a>
+            <a class="next" href="/work/browser-operator-race.html">Next: The check came first →</a>
+        </nav>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <div class="footer-bottom footer-bottom-solo">
+            <span>ABN 90 706 059 463</span>
+            <span>© 2026 CN Security Consulting</span>
+        </div>
+    </div>
+</footer>
+
+</div>
+
+</body>
+</html>

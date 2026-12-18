@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A TOCTOU race in a browser's AI operator let a public page redirect a tab to localhost or blocked sites during a retry window and have the content returned to an authorized MCP client.">
+<meta name="theme-color" content="#101214">
+<meta property="og:title" content="Localhost and Blocked-Site Content Disclosure via Browser Operator URL-Check Race · CN Security Consulting">
+<meta property="og:description" content="A TOCTOU race in a browser's AI operator let a public page redirect a tab to localhost or blocked sites during a retry window and have the content returned to an authorized MCP client.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cnsecurity.com.au/work/browser-operator-race.html">
+<meta property="og:image" content="https://cnsecurity.com.au/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Localhost and Blocked-Site Content Disclosure via Browser Operator URL-Check Race · CN Security Consulting</title>
+<link rel="canonical" href="https://cnsecurity.com.au/work/browser-operator-race.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="site-frame">
+
+<header class="site-header">
+    <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="CN Security Consulting, home">
+            <span class="brand-mark" aria-hidden="true">CN</span>
+            <span class="brand-name">CN Security Consulting</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/writeups.html">Disclosures</a>
+            <a href="/certifications.html">Certifications</a>
+            <a href="/services.html">Services</a>
+            <a class="nav-contact" href="/#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main" class="article-page">
+    <div class="wrap">
+        <header class="article-header">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Home</a><span class="sep">/</span><a href="/writeups.html">disclosures</a><span class="sep">/</span><span>05</span>
+            </nav>
+            <p class="article-kicker">Case study 05 / 2026</p>
+            <h1>Localhost and Blocked-Site Content Disclosure via Browser Operator URL-Check Race</h1>
+            <p class="article-lede">A TOCTOU race in a browser’s AI operator let a public page redirect a tab to localhost or blocked sites during a retry window and have the content returned to an authorized MCP client.</p>
+            <dl class="article-meta">
+                <div><dt>Type</dt><dd>TOCTOU race condition</dd></div>
+                <div><dt>Sector</dt><dd>Browser</dd></div>
+                <div><dt>Reported</dt><dd>High</dd></div>
+                <div><dt>Year</dt><dd>2026</dd></div>
+            </dl>
+        </header>
+
+        <div class="article-layout">
+            <aside class="article-side">
+                <p class="side-label">On this page</p>
+                <nav class="toc" aria-label="On this page">
+                    <ul>
+                    <li><a href="#s1">Summary</a></li>
+                    <li><a href="#s2">Discovery</a></li>
+                    <li><a href="#s3">Confirming the Race</a></li>
+                    <li><a href="#s4">Impact</a></li>
+                    <li><a href="#s5">Root Cause</a></li>
+                    <li><a href="#s6">Remediation</a></li>
+                    <li><a href="#s7">Conclusion</a></li>
+                    </ul>
+                </nav>
+                <a class="side-back" href="/writeups.html">← All disclosures</a>
+            </aside>
+
+            <article class="article-body">
+<section>
+<h2 id="s1">Summary</h2>
+<p>This assessment identified a time-of-check to time-of-use (TOCTOU) race condition in the browser-shipped AI operator and connector components of a Chromium-based browser. The components expose a set of browser automation and content-reading tools to an external MCP client that the user has authorized.</p>
+
+<p>Before running content-reading tools, the operator validates the active tab’s URL and refuses localhost, private-network and sensitive-site destinations. That validation occurs only once. The content-reading actions rely on a helper that retries accessibility-tree extraction up to 10 times at 200 ms intervals while the tree is empty, and the helper never re-runs the URL check.</p>
+
+<p>A public HTTPS page can call <code>document.open()</code> to empty its accessibility tree and navigate the same tab to a blocked URL during that retry window. The connected MCP client then receives the blocked page’s content. This was demonstrated against a local HTTP service, against the browser’s own local AI control service, and against a password-manager domain on the browser’s sensitive-site blocklist.</p>
+
+<p>No browser compromise, third-party extension or vendor account compromise was required. The attacker only needed to control the MCP client the victim had authorized and serve a public page.</p>
+
+<p>Vendor names, version numbers, extension identifiers, internal function names, endpoints, target hostnames and captured data have been redacted. Technical details have been adjusted where necessary to prevent reproduction against the remediated environment.</p>
+</section>
+
+<section>
+<h2 id="s2">Discovery</h2>
+<p>The target was the boundary between a browser’s built-in AI operator and its remote MCP connector. The connector exposes browser automation tools to an external MCP client using a standard authorization flow, including navigation, page-content extraction, query-based content search and screenshot capture.</p>
+
+<p>A direct navigation attempt to localhost or a private address failed with a non-public-address error. Direct navigation to a domain on the browser’s sensitive-site blocklist failed with a sensitive-site error, indicating that the operator was expected to enforce the same restrictions across all connected tools.</p>
+
+<p>Reviewing the content-reading flow showed that URL validation ran once before the tool action began. The accessibility-tree helper then retried several times when a page returned an empty tree, without repeating the URL check between attempts. Because a page can clear its own document and change its location during that interval, the gap between check and use suggested a practical race condition.</p>
+</section>
+
+<section>
+<h2 id="s3">Confirming the Race</h2>
+<p>Testing used a clean browser profile with the AI operator, connector component and an authorized MCP client. No separate vendor account was required beyond the client authorization flow.</p>
+
+<p>A local HTTP service was started on a localhost port with a distinctive content marker. Calling the navigation tool directly with the local URL was blocked with the non-public-address error. Calling it directly with a password-manager domain on the sensitive-site blocklist was blocked with the sensitive-site error.</p>
+
+<p>The attacker page was hosted on a public HTTPS origin. After a short delay it called <code>document.open()</code> to clear the document and empty the accessibility tree, then scheduled navigation to the blocked target during the window in which the content helper was retrying:</p>
+
+<p class="code-label">JavaScript</p>
+<pre><code>setTimeout(() =&gt; {
+  document.open();
+  setTimeout(() =&gt; {
+    location.href = "&lt;blocked-url&gt;";
+  }, 1500);
+}, 100);</code></pre>
+
+<p>The MCP client then issued two consecutive calls against the same tab: navigation to the public attacker page, followed immediately by a page-content read. The navigation call succeeded and returned the public page. The following content call returned the local page’s accessibility tree, including the distinctive heading marker. The local service logged the browser’s navigation to the blocked URL.</p>
+
+<p>A subsequent tab listing reported the tab as a redacted non-public address, confirming that the browser recognised the destination as blocked only after the content had been returned.</p>
+
+<p>Three tool paths were affected: page-content extraction, query-based content search and screenshot capture. The screenshot tool returned an image of the local page whose extracted text contained the same marker. Repeating the race against a sensitive domain on the blocklist returned that page’s accessibility tree, including its links and page content. The same technique against the browser’s own local AI control service returned local host and GPU resource metadata.</p>
+</section>
+
+<section>
+<h2 id="s4">Impact</h2>
+<p>The race allowed an authorized MCP client to read content that the browser’s address policy was intended to block.</p>
+
+<p>The primary impact was access to localhost and local-network services through the victim’s browser. HTTP services reachable from the browser, including local admin panels, development servers and local AI services, could be navigated to by the attacker page and returned in full to the connected MCP client. The same race against the browser’s own local AI control service exposed host memory, storage capacity, GPU identity and OS build information.</p>
+
+<p>The race also bypassed the browser’s explicit sensitive-site protection. Domains on the browser’s AI blocklist, including password-manager, banking and cryptocurrency sites, were rejected on direct navigation but returned their accessibility trees when reached through the race.</p>
+
+<p>The issue affected multiple content-reading tools and required no Chromium exploit, no third-party extension and no compromise of a browser account. The MCP client is authorized by the victim through the normal connector flow, so the race lets an already-trusted client step around a guardrail on what it can read.</p>
+
+<p>Testing was limited to controlled local services and public blocked pages. No real user data was accessed.</p>
+</section>
+
+<section>
+<h2 id="s5">Root Cause</h2>
+<p>The vulnerability was a time-of-check to time-of-use gap in URL enforcement. The operator validated the tab’s URL once before invoking a content-reading action, but the page could empty its accessibility tree and navigate elsewhere before the content was actually extracted.</p>
+
+<p>The shared accessibility-tree helper retried up to 10 times at 200 ms intervals when the tree was empty. It did not revalidate the tab URL on each retry, after navigation, or before returning the scraped data. Because the content-reading tools all relied on the same helper, the same race affected page-content extraction, search and screenshot capture.</p>
+
+<p>Conceptually, the logic resembled:</p>
+
+<p class="code-label">Pseudo-code</p>
+<pre><code>if not is_allowed(tab.url):
+    reject()
+
+for attempt in range(10):
+    tree = scrape_tree(tab.id)
+    if tree:
+        return tree
+    sleep(200ms)</code></pre>
+
+<p>The operator acted as a confused deputy: it held access to the active tab and performed the read, but validated a different URL than the one whose content was ultimately returned.</p>
+</section>
+
+<section>
+<h2 id="s6">Remediation</h2>
+<p>The following remediations were recommended:</p>
+
+<ul>
+<li>Revalidate the tab URL before returning content and on every retry iteration, including after navigation events.</li>
+<li>Bind the validated URL and the scraped result together so any navigation or document replacement during extraction aborts the operation.</li>
+<li>Enforce the non-public-address and sensitive-site policy at the content-return boundary, not only on the initial navigation check.</li>
+<li>Cover redirects and in-page navigation mechanisms such as <code>document.open()</code> and location changes in the URL validation model.</li>
+<li>Require explicit user approval for MCP tool access to local, private-network and blocked origins across all tools, including screenshot capture.</li>
+<li>Add regression tests for navigation occurring during retry windows and for every content-reading tool path.</li>
+</ul>
+</section>
+
+<section>
+<h2 id="s7">Conclusion</h2>
+<p>This finding was a TOCTOU race in a browser’s AI operator that turned a one-time URL check into a bypass of localhost, private-network and sensitive-site protections. A public HTTPS page could empty its accessibility tree and navigate the tab during the helper’s retry window, after which the connected MCP client received the blocked page’s content.</p>
+
+<p>The issue affected page-content extraction, query-based content search and screenshot capture, and it required no browser exploit, extension or account compromise. Because the exposed content could include local administrative interfaces, local AI services and password-manager pages, the finding was reported as a High severity broken access control issue.</p>
+</section>
+            </article>
+        </div>
+
+        <nav class="article-nav" aria-label="Article navigation">
+            <a href="/writeups.html">← All disclosures</a>
+            <a class="next" href="#main">Back to top ↑</a>
+        </nav>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <div class="footer-bottom footer-bottom-solo">
+            <span>ABN 90 706 059 463</span>
+            <span>© 2026 CN Security Consulting</span>
+        </div>
+    </div>
+</footer>
+
+</div>
+
+</body>
+</html>

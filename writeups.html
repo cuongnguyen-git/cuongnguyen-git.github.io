@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Public security disclosures by CN Security Consulting — IDOR, broken access control and path traversal findings.">
+<meta name="description" content="Public security disclosures by CN Security Consulting — IDOR, broken access control, data exposure, race conditions and path traversal findings.">
 <meta name="theme-color" content="#101214">
 <meta property="og:title" content="Disclosures · CN Security Consulting">
 <meta property="og:description" content="Public security disclosures by CN Security Consulting.">
@@ -68,6 +68,18 @@
                     <span class="writeup-meta"><span class="d-tag">Path traversal · Education</span><span class="d-year">2026</span></span>
                     <h2>Twelve minutes to root</h2>
                     <p>A multipart filename, a path traversal and a root shell on an education platform’s upload service.</p>
+                    <span class="card-link">Read disclosure <span aria-hidden="true">↗</span></span>
+                </a>
+                <a class="writeup-card" href="/work/beneficiary-resolver.html">
+                    <span class="writeup-meta"><span class="d-tag">Data exposure · Fintech</span><span class="d-year">2026</span></span>
+                    <h2>The beneficiary oracle</h2>
+                    <p>A local-withdrawal beneficiary resolver returned tax identifiers, legal names and bank details to any registered account.</p>
+                    <span class="card-link">Read disclosure <span aria-hidden="true">↗</span></span>
+                </a>
+                <a class="writeup-card" href="/work/browser-operator-race.html">
+                    <span class="writeup-meta"><span class="d-tag">TOCTOU · Browser</span><span class="d-year">2026</span></span>
+                    <h2>The check came first</h2>
+                    <p>A URL-check race in a browser’s AI operator let a public page expose localhost and blocked-site content through an authorized MCP client.</p>
                     <span class="card-link">Read disclosure <span aria-hidden="true">↗</span></span>
                 </a>
             </div>
